@@ -1,0 +1,48 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>gifts</title>
+    <link rel="stylesheet" href="t.css">
+ </head>
+ <body>
+    <h1>Happy New Year</h1>
+    
+    <div class="gifts">
+            
+        
+        Happy New year! As we step into 2027 I'm grateful for the time we spent together and the memories we created. May this new year bring you joy, success, and countless blessings. Here's to another year of friendship, laughter, and unforgettable moments. Cheers to a fantastic 2027! 
+        as tge year turns over ,i hope your heart stays open ,your spirit stays bright,and your path stays full of good people and good memories !
+        May 2027 brings you clam wen you need it ,excitementwhen you crave it and the reassurance that your's exactly where you're meant to be wishing you the very best in the new year ahead 
+    </div>
+
+    <div hidden aria-hidden="true">
+        <audio class="bg-audio" autoplay loop preload="auto" src="Aah%20Meme%20Jacqueline%20Fernandez.mp3"></audio>
+        <audio class="bg-audio" autoplay loop preload="auto" src="CHACHAA.mp3"></audio>
+        <audio class="bg-audio" autoplay loop preload="auto" src="Chodu%20Cidsaali.mp3"></audio>
+        <audio class="bg-audio" autoplay loop preload="auto" src="CID%20Tum%20Bkl%20F.mp3"></audio>
+        <audio class="bg-audio" autoplay loop preload="auto" src="LIZARD%20BUTTON.mp3"></audio>
+        <audio class="bg-audio" autoplay loop preload="auto" src="Teri%20Gand%20120w%20Se.mp3"></audio>
+    </div>
+
+    <script>
+        const audios = document.querySelectorAll(".bg-audio");
+
+        function startAllAudio() {
+            audios.forEach((audio) => {
+                audio.loop = true;
+                audio.muted = false;
+                audio.volume = 1.0;
+                audio.play().catch(() => {});
+            });
+        }
+
+        startAllAudio();
+
+        ["click", "touchstart", "keydown"].forEach((eventName) => {
+            document.addEventListener(eventName, startAllAudio, { once: true });
+        });
+    </script>
+ </body>
+ </html>
