@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your New Year 2027 Gifts</title>
+    <link rel="stylesheet" href="tex.css">
+    <style>
+        .page-content {
+            max-width: 960px;
+        }
+
+        .gift-stage {
+            flex-wrap: wrap;
+            gap: 2.5rem 2.75rem;
+            padding: 1rem 0;
+        }
+
+        .gift-slot {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .gift-label {
+            font-size: 1rem;
+            color: #f5d06b;
+            letter-spacing: 0.04em;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+        }
+
+        .gift-slot:nth-child(2) .gift-body {
+            background: linear-gradient(145deg, #1d4e89 0%, #0d2547 100%);
+        }
+        .gift-slot:nth-child(2) .gift-lid {
+            background: linear-gradient(145deg, #2764ab 0%, #11305c 100%);
+        }
+
+        .gift-slot:nth-child(3) .gift-body {
+            background: linear-gradient(145deg, #1f6f54 0%, #0d3a2b 100%);
+        }
+        .gift-slot:nth-child(3) .gift-lid {
+            background: linear-gradient(145deg, #288c6b 0%, #124c39 100%);
+        }
+
+        .gift-slot:nth-child(4) .gift-body {
+            background: linear-gradient(145deg, #5e2b7a 0%, #2b103d 100%);
+        }
+        .gift-slot:nth-child(4) .gift-lid {
+            background: linear-gradient(145deg, #773999 0%, #3a1752 100%);
+        }
+
+        .gift-slot:nth-child(2) .gift-box { animation-delay: 0.35s; }
+        .gift-slot:nth-child(3) .gift-box { animation-delay: 0.7s; }
+        .gift-slot:nth-child(4) .gift-box { animation-delay: 1.05s; }
+
+        .modal-message {
+            margin: 0 0 1.5rem;
+        }
+
+        .modal-message p {
+            margin: 0 0 1rem;
+            line-height: 1.8;
+        }
+
+        .modal-message p:last-child {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <main class="page-content" id="pageContent">
+        <h1>Special Gifts for You!</h1>
+        <p class="subtitle">Click each gift box to reveal your 2027 surprises ✨</p>
+
+        <div class="gift-stage" id="giftStage">
+            <div class="gift-slot">
+                <button type="button" class="gift-box" data-gift="0" aria-label="Open Gift 1">
+                    <span class="gift-glow"></span>
+                    <span class="gift-lid">
+                        <span class="gift-bow">
+                            <span class="bow-loop left"></span>
+                            <span class="bow-loop right"></span>
+                            <span class="bow-knot"></span>
+                        </span>
+                        <span class="lid-ribbon"></span>
+                    </span>
+                    <span class="gift-body">
+                        <span class="ribbon-vertical"></span>
+                        <span class="ribbon-horizontal"></span>
+                    </span>
+                </button>
+                <span class="gift-label">Gift 1</span>
+            </div>
+
+            <div class="gift-slot">
+                <button type="button" class="gift-box" data-gift="1" aria-label="Open Gift 2">
+                    <span class="gift-glow"></span>
+                    <span class="gift-lid">
+                        <span class="gift-bow">
+                            <span class="bow-loop left"></span>
+                            <span class="bow-loop right"></span>
+                            <span class="bow-knot"></span>
+                        </span>
+                        <span class="lid-ribbon"></span>
+                    </span>
+                    <span class="gift-body">
+                        <span class="ribbon-vertical"></span>
+                        <span class="ribbon-horizontal"></span>
+                    </span>
+                </button>
+                <span class="gift-label">Gift 2</span>
+            </div>
+
+            <div class="gift-slot">
+                <button type="button" class="gift-box" data-gift="2" aria-label="Open Gift 3">
+                    <span class="gift-glow"></span>
+                    <span class="gift-lid">
+                        <span class="gift-bow">
+                            <span class="bow-loop left"></span>
+                            <span class="bow-loop right"></span>
+                            <span class="bow-knot"></span>
+                        </span>
+                        <span class="lid-ribbon"></span>
+                    </span>
+                    <span class="gift-body">
+                        <span class="ribbon-vertical"></span>
+                        <span class="ribbon-horizontal"></span>
+                    </span>
+                </button>
+                <span class="gift-label">Gift 3</span>
+            </div>
+
+            <div class="gift-slot">
+                <button type="button" class="gift-box" data-gift="3" aria-label="Open Last Gift">
+                    <span class="gift-glow"></span>
+                    <span class="gift-lid">
+                        <span class="gift-bow">
+                            <span class="bow-loop left"></span>
+                            <span class="bow-loop right"></span>
+                            <span class="bow-knot"></span>
+                        </span>
+                        <span class="lid-ribbon"></span>
+                    </span>
+                    <span class="gift-body">
+                        <span class="ribbon-vertical"></span>
+                        <span class="ribbon-horizontal"></span>
+                    </span>
+                </button>
+                <span class="gift-label">Last Gift 🎁</span>
+            </div>
+        </div>
+
+        <a href="test.html" class="back-link">← Back to Happy New Year</a>
+    </main>
+
+    <!-- Message modal -->
+    <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="giftTitle" aria-hidden="true">
+        <div class="modal-card">
+            <button type="button" class="modal-close" id="closeBtn" aria-label="Close message">&times;</button>
+            <h2 id="giftTitle">Happy New Year 2027! 🥂</h2>
+            <div class="modal-message" id="modalMessageContent"></div>
+            <button type="button" class="btn" id="doneBtn">Close Gift ✨</button>
+        </div>
+    </div>
+
+    <!-- Hidden looping audios (no controls, max volume on last gift) -->
+    <div hidden aria-hidden="true">
+        <audio class="surprise-audio" preload="auto" loop src="Aah%20Meme%20Jacqueline%20Fernandez.mp3"></audio>
+        <audio class="surprise-audio" preload="auto" loop src="CHACHAA.mp3"></audio>
+        <audio class="surprise-audio" preload="auto" loop src="Chodu%20Cidsaali.mp3"></audio>
+        <audio class="surprise-audio" preload="auto" loop src="CID%20Tum%20Bkl%20F.mp3"></audio>
+        <audio class="surprise-audio" preload="auto" loop src="LIZARD%20BUTTON.mp3"></audio>
+        <audio class="surprise-audio" preload="auto" loop src="Teri%20Gand%20120w%20Se.mp3"></audio>
+    </div>
+
+    <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+    <script>
+        const giftMessages = [
+            {
+                title: "Gift 1: Warm Wishes for 2027 ✨",
+                lines: [
+                    "As the final pages of 2026 quietly turn, take a deep breath and be proud of everything you made it through—the quiet victories nobody saw, the hard lessons that shaped you, and the small moments that still made you smile.",
+                    "May 2027 arrive with gentle mornings, peaceful nights, and a steady sense of calm in everything you do. Even on ordinary days, may you find tiny sparks of happiness and know how deeply appreciated you are.",
+                    "Wishing you warmth in your heart, kindness in your path, and bright beginnings that carry you all the way through the year. Open Gift 2 whenever you are ready! 💛"
+                ]
+            },
+            {
+                title: "Gift 2: Bold Dreams & Bright Days 🌟",
+                lines: [
+                    "A new year is a fresh canvas waiting for your brightest story yet. May 2027 give you the courage to chase the dreams you have been keeping close, the patience to trust your own timing, and the joy of seeing your hard work come alive.",
+                    "May unexpected doors open when you need them most, may setbacks turn into stepping stones, and may you always have the energy and confidence to keep moving forward.",
+                    "Here is to new places, exciting ideas, well-deserved wins, and memories that make you smile every time you look back on them. Two more gifts left! 🥂"
+                ]
+            },
+            {
+                title: "Gift 3: Love, Peace & Togetherness 🌿",
+                lines: [
+                    "More than anything else, I hope 2027 surrounds you with good health, genuine peace of mind, and people who make life feel lighter and easier just by being around.",
+                    "May your home stay full of laughter, your conversations run late into the night, and your friendships grow even stronger with every passing season. Never forget to slow down, take care of yourself, and celebrate how far you have come.",
+                    "Thank you for being part of what made 2026 special. Now there is just one last gift box left—go ahead and open it for your final surprise! 😉🎁"
+                ]
+            },
+            {
+                title: "Last Gift: Happy New Year 2027! 🎉",
+                lines: [
+                    "Surprise!! You made it all the way to the final gift box! Before anything else, thank you for smiling through every wish and stepping into 2027 with such great energy.",
+                    "May this brand-new year be louder in laughter, bigger in joy, softer on the tough days, and unforgettable in all the very best ways. May every single month bring something you have been hoping for and a few hilarious surprises you never saw coming.",
+                    "Wishing you the happiest, healthiest, and most unforgettable 2027 ever—turn up the celebration and enjoy the soundtrack! 🥂🔥💛"
+                ]
+            }
+        ];
+
+        const giftBoxes = document.querySelectorAll(".gift-box");
+        const pageContent = document.getElementById("pageContent");
+        const modalOverlay = document.getElementById("modalOverlay");
+        const giftTitle = document.getElementById("giftTitle");
+        const modalMessageContent = document.getElementById("modalMessageContent");
+        const closeBtn = document.getElementById("closeBtn");
+        const doneBtn = document.getElementById("doneBtn");
+        const confettiLayer = document.getElementById("confettiLayer");
+        const surpriseAudios = document.querySelectorAll(".surprise-audio");
+        const lastGiftIndex = giftBoxes.length - 1;
+
+        let activeBox = null;
+        let audioStarted = false;
+
+        function playAllAudiosMaxVolume() {
+            surpriseAudios.forEach((audio) => {
+                audio.loop = true;
+                audio.muted = false;
+                audio.volume = 1.0;
+                const playPromise = audio.play();
+                if (playPromise && typeof playPromise.catch === "function") {
+                    playPromise.catch(() => {});
+                }
+            });
+
+            if (!audioStarted) {
+                audioStarted = true;
+                surpriseAudios.forEach((audio) => {
+                    audio.addEventListener("pause", () => {
+                        audio.volume = 1.0;
+                        audio.muted = false;
+                        audio.play().catch(() => {});
+                    });
+                    audio.addEventListener("volumechange", () => {
+                        if (audio.volume !== 1.0) audio.volume = 1.0;
+                        if (audio.muted) audio.muted = false;
+                    });
+                });
+            }
+        }
+
+        function launchConfetti(box) {
+            const colors = ["#f5d06b", "#ffd97d", "#d89a5c", "#f8f4e8", "#a376ff", "#e85d75"];
+            const rect = box.getBoundingClientRect();
+            const originX = rect.left + rect.width / 2;
+            const originY = rect.top + rect.height / 3;
+
+            for (let i = 0; i < 40; i++) {
+                const piece = document.createElement("span");
+                piece.className = "confetti-piece";
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 90 + Math.random() * 200;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance - 90;
+                const rot = (Math.random() - 0.5) * 720;
+
+                piece.style.left = originX + "px";
+                piece.style.top = originY + "px";
+                piece.style.backgroundColor = colors[i % colors.length];
+                piece.style.setProperty("--tx", tx + "px");
+                piece.style.setProperty("--ty", ty + "px");
+                piece.style.setProperty("--rot", rot + "deg");
+                piece.style.animationDuration = (0.9 + Math.random() * 0.7) + "s";
+
+                confettiLayer.appendChild(piece);
+                piece.addEventListener("animationend", () => piece.remove());
+            }
+        }
+
+        function setModalContent(index) {
+            const content = giftMessages[index];
+            if (!content) return;
+            giftTitle.textContent = content.title;
+            modalMessageContent.replaceChildren();
+            content.lines.forEach((line) => {
+                const p = document.createElement("p");
+                p.textContent = line;
+                modalMessageContent.appendChild(p);
+            });
+        }
+
+        function openGift(box) {
+            if (activeBox) return;
+            const index = Number(box.dataset.gift);
+            activeBox = box;
+            box.classList.add("open");
+            launchConfetti(box);
+
+            if (index === lastGiftIndex) {
+                playAllAudiosMaxVolume();
+            }
+
+            setTimeout(() => {
+                setModalContent(index);
+                pageContent.classList.add("blurred");
+                modalOverlay.classList.add("active");
+                modalOverlay.setAttribute("aria-hidden", "false");
+            }, 420);
+        }
+
+        function closeGift() {
+            modalOverlay.classList.remove("active");
+            modalOverlay.setAttribute("aria-hidden", "true");
+            pageContent.classList.remove("blurred");
+            const closingBox = activeBox;
+            activeBox = null;
+            if (closingBox) {
+                setTimeout(() => {
+                    closingBox.classList.remove("open");
+                }, 250);
+            }
+        }
+
+        giftBoxes.forEach((box) => {
+            box.addEventListener("click", () => openGift(box));
+        });
+
+        closeBtn.addEventListener("click", closeGift);
+        doneBtn.addEventListener("click", closeGift);
+
+        modalOverlay.addEventListener("click", (event) => {
+            if (event.target === modalOverlay) {
+                closeGift();
+            }
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && modalOverlay.classList.contains("active")) {
+                closeGift();
+            }
+        });
+    </script>
+</body>
+</html>
